@@ -3,21 +3,24 @@
   import type { ProjectData } from "./Project";
   
   let {
-    appData = $bindable()
+    appData = $bindable(),
+    confirmDisgardedChanges
   }: {
-    appData: AppData
+    appData: AppData,
+    confirmDisgardedChanges: () => boolean;
   } = $props();
   let projects = $derived(appData.projects);
 
-  const changeProject = (project: ProjectData) => {
-    appData.currentProject = appData.projects.indexOf(project);
+  const changeProject = (id: string) => {
+    if(!confirmDisgardedChanges()) return;
+    appData.currentProject = id;
   }
 </script>
 
 <aside>
   {#each projects as project}
     <div class="entry">
-      <button onclick={() => changeProject(project)}>{project.template}</button>
+      <button onclick={() => changeProject(project.id)}>{project.template}</button>
     </div>
   {/each}
 </aside>

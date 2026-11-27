@@ -2,12 +2,13 @@ import type { ProjectData } from "./Project";
 
 export type AppData = {
   projects: ProjectData[],
-  currentProject: number | null
+  currentProject: string | null
 }
 
 type AppState = AppData | null
 
 const defaultProject = {
+  id: crypto.randomUUID(),
   template: 'try changing the value of this {{variable}} in the text input on the right.\n\nit will automatically insert the value in the output below.',
   variables: {}
 };
@@ -15,21 +16,20 @@ const defaultValue: AppData = {
   projects: [
     defaultProject,
     {
+      id: crypto.randomUUID(),
       template: 'another one',
       variables: {}
     }
   ],
-  currentProject: 0
+  currentProject: defaultProject.id
 };
 
 let data = $state<AppState>(null);
 
 class Storage {
   private localStorageEntryName = 'text-template-editor';
-  
-  get = () => {
-    if(data !== null) return data;
-    
+
+  load = () => {
     const serializedData = localStorage.getItem(this.localStorageEntryName);
     if(serializedData === null) {
       data = defaultValue
@@ -42,6 +42,12 @@ class Storage {
       data = defaultValue;
     }
     return data;
+  }
+  
+  get = () => {
+    if(data !== null) return data;
+    
+    return this.load();
   }
 
   save = () => {

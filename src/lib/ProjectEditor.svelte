@@ -14,12 +14,13 @@
   | { ast: []; error: string };
 
   let {
-    project = $bindable()
+    project = $bindable(),
+    hasUnsavedChanges = $bindable()
   }: {
-    project: ProjectData
+    project: ProjectData,
+    hasUnsavedChanges: boolean
   } = $props();
 
-  let hasUnsavedChanges = $state(false);
   const setUnsavedChanges = () => {
     hasUnsavedChanges = true;
   }

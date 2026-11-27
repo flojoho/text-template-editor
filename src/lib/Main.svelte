@@ -4,18 +4,34 @@
   import Storage from "./Storage.svelte";
 
   let appData = $state(Storage.get());
+  let hasUnsavedChanges = $state(false);
 
   let currentProject = $derived.by(() => {
     if (appData.currentProject === null) return null;
-    return appData.projects[appData.currentProject];
+    return appData.projects.find(project => project.id === appData.currentProject);
   });
+
+  const confirmDisgardedChanges = () => {
+    if(hasUnsavedChanges) {
+      const disgardChanges = confirm('There are unsaved changes, are you sure?');
+      if(disgardChanges) {
+        appData = Storage.load();
+        hasUnsavedChanges = false;
+      }
+      return disgardChanges;
+    }
+    return true;
+  }
 </script>
 
 <div class="container">
-  <ProjectsSidebar bind:appData={appData} />
+  <ProjectsSidebar bind:appData={appData} confirmDisgardedChanges={confirmDisgardedChanges} />
   <div class="template-container">
     {#if currentProject !== null && currentProject !== undefined}
-      <ProjectEditor bind:project={currentProject} />
+      <ProjectEditor
+        bind:project={currentProject}
+        bind:hasUnsavedChanges={hasUnsavedChanges}
+      />
     {:else}
     <div class="empty">
       &lt;- create a new project or select an existing one in the sidebar
