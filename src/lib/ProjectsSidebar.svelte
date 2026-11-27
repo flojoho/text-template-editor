@@ -10,7 +10,7 @@
   let projects = $derived(appData.projects);
 
   const changeProject = (project: ProjectData) => {
-    appData.currentProject = project;
+    appData.currentProject = appData.projects.indexOf(project);
   }
 </script>
 

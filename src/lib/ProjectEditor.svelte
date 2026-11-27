@@ -23,6 +23,10 @@
   const setUnsavedChanges = () => {
     hasUnsavedChanges = true;
   }
+  const saveProject = () => {
+    Storage.save();
+    hasUnsavedChanges = false;
+  }
 
   let tokens = $derived(templateToTokens(project.template));
 
@@ -96,11 +100,16 @@
   <aside>
     <div class="side-top-bar">
       <button
+        // onclick={}
+      >
+        delete
+      </button>
+      <button
         disabled={!hasUnsavedChanges}
-        onclick={Storage.save}
+        onclick={saveProject}
       >
         save
-    </button>
+      </button>
     </div>
     <VariablesSidebar
       variableNames={variableNames}

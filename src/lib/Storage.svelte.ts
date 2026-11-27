@@ -2,7 +2,7 @@ import type { ProjectData } from "./Project";
 
 export type AppData = {
   projects: ProjectData[],
-  currentProject: ProjectData | null
+  currentProject: number | null
 }
 
 type AppState = AppData | null
@@ -19,7 +19,7 @@ const defaultValue: AppData = {
       variables: {}
     }
   ],
-  currentProject: defaultProject
+  currentProject: 0
 };
 
 let data = $state<AppState>(null);

@@ -36,6 +36,7 @@ button:hover {
 }
 button:disabled {
   color: var(--gray);
+  cursor: default;
 }
 
 input {

@@ -5,13 +5,16 @@
 
   let appData = $state(Storage.get());
 
-  let currentProject = $derived(appData.currentProject);
+  let currentProject = $derived.by(() => {
+    if (appData.currentProject === null) return null;
+    return appData.projects[appData.currentProject];
+  });
 </script>
 
 <div class="container">
   <ProjectsSidebar bind:appData={appData} />
   <div class="template-container">
-    {#if currentProject !== null}
+    {#if currentProject !== null && currentProject !== undefined}
       <ProjectEditor bind:project={currentProject} />
     {:else}
     <div class="empty">
