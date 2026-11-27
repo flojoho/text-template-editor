@@ -2,6 +2,7 @@
   import ProjectsSidebar from "./ProjectsSidebar.svelte";
   import ProjectEditor from "./ProjectEditor.svelte";
   import Storage from "./Storage.svelte";
+  import { onMount } from 'svelte';
 
   let appData = $state(Storage.get());
   let hasUnsavedChanges = $state(false);
@@ -22,6 +23,18 @@
     }
     return true;
   }
+
+  onMount(() => {
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      if(!confirmDisgardedChanges()) event.preventDefault();
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  });
 </script>
 
 <div class="container">
