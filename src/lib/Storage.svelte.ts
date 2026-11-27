@@ -12,22 +12,22 @@ const defaultProject = {
   variables: {}
 };
 const defaultValue: AppData = {
-    projects: [
-      defaultProject,
-      {
-        template: 'another one',
-        variables: {}
-      }
-    ],
-    currentProject: defaultProject
-  };
+  projects: [
+    defaultProject,
+    {
+      template: 'another one',
+      variables: {}
+    }
+  ],
+  currentProject: defaultProject
+};
 
 let data = $state<AppState>(null);
 
 class Storage {
   private localStorageEntryName = 'text-template-editor';
   
-  get() {
+  get = () => {
     if(data !== null) return data;
     
     const serializedData = localStorage.getItem(this.localStorageEntryName);
@@ -41,11 +41,10 @@ class Storage {
     } catch {
       data = defaultValue;
     }
-
     return data;
   }
 
-  save() {
+  save = () => {
     if (data === null) return;
     localStorage.setItem(this.localStorageEntryName, JSON.stringify(data));
   }

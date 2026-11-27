@@ -6,6 +6,7 @@
   import StringPart from "./StringPart";
   import { templateToTokens } from "./parsingHelpers"; 
   import type { ProjectData, Variables } from "./Project";
+  import Storage from './Storage.svelte';
 
   type AbstractElement = Variable | StringPart;
   type ParseResult =
@@ -18,10 +19,12 @@
     project: ProjectData
   } = $props();
 
-  let template = $derived(project.template);
-  let variables = $derived(project.variables);
+  let hasUnsavedChanges = $state(false);
+  const setUnsavedChanges = () => {
+    hasUnsavedChanges = true;
+  }
 
-  let tokens = $derived(templateToTokens(template));
+  let tokens = $derived(templateToTokens(project.template));
 
   const astFromTokens = () => {
     const astElements: AbstractElement[] = [];
@@ -87,10 +90,24 @@
 
 <div class="container">
   <main>
-    <InputTextarea bind:value={template} />
+    <InputTextarea bind:value={project.template} onchange={setUnsavedChanges} />
     <OutputTextarea value={parseResult.error ?? outputText} />
   </main>
-  <VariablesSidebar variableNames={variableNames} bind:variableValues={variableValues}/>
+  <aside>
+    <div class="side-top-bar">
+      <button
+        disabled={!hasUnsavedChanges}
+        onclick={Storage.save}
+      >
+        save
+    </button>
+    </div>
+    <VariablesSidebar
+      variableNames={variableNames}
+      bind:variableValues={variableValues}
+    />
+  </aside>
+  
 </div>
 
 <style>
@@ -104,5 +121,15 @@
     display: flex;
     height: 100%;
     align-items: stretch;
+  }
+
+  aside {
+    background-color: var(--dark-gray);
+    width: 20rem;
+    padding: 2rem;
+  }
+
+  .side-top-bar {
+    text-align: right;
   }
 </style>

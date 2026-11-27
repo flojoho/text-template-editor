@@ -28,8 +28,14 @@ button {
   color: var(--white);
   border: 2px solid var(--gray);
   padding: 0.5rem;
-  min-width: 14rem;
   border-radius: 0.2rem;
+  cursor: pointer;
+}
+button:hover {
+  background-color: var(--dark-gray);
+}
+button:disabled {
+  color: var(--gray);
 }
 
 input {

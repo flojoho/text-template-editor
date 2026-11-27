@@ -1,8 +1,14 @@
 <script lang="ts">
-  let { value = $bindable() } = $props();
+  let {
+    value = $bindable(),
+    onchange
+  }: {
+    value: string,
+    onchange: () => void
+  } = $props();
 </script>
 
-<textarea bind:value={value}>
+<textarea bind:value={value} oninput={onchange}>
 </textarea>
 
 <style>
