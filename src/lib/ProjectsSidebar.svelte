@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { AppData } from "./Storage.svelte";
-  import type { ProjectData } from "./Project";
+  import Storage from "./Storage.svelte";
   
   let {
     appData = $bindable(),
@@ -15,6 +15,11 @@
     if(!confirmDisgardedChanges()) return;
     appData.currentProject = id;
   }
+
+  const addProject = () => {
+    if(!confirmDisgardedChanges()) return;
+    Storage.createProject();
+  }
 </script>
 
 <aside>
@@ -23,6 +28,12 @@
       <button onclick={() => changeProject(project.id)}>{project.template}</button>
     </div>
   {/each}
+  <button
+    class="add-project-button"
+    onclick={addProject}
+  >
+    + new project
+  </button>
 </aside>
 
 <style>
@@ -32,11 +43,11 @@
     padding: 2rem;
   }
 
-  .entry {
-
+  .add-project-button {
+    margin-top: 1rem;
   }
 
-  button {
+  .entry>button {
     width: 100%;
     white-space: nowrap;
     overflow: hidden;

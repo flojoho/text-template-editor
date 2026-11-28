@@ -102,12 +102,14 @@
     <div class="side-top-bar">
       <button
         // onclick={}
+        title="delete project"
       >
         delete
       </button>
       <button
         disabled={!hasUnsavedChanges}
         onclick={saveProject}
+        title="save project"
       >
         save
       </button>

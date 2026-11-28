@@ -14,12 +14,7 @@ const defaultProject = {
 };
 const defaultValue: AppData = {
   projects: [
-    defaultProject,
-    {
-      id: crypto.randomUUID(),
-      template: 'another one',
-      variables: {}
-    }
+    defaultProject
   ],
   currentProject: defaultProject.id
 };
@@ -53,6 +48,21 @@ class Storage {
   save = () => {
     if (data === null) return;
     localStorage.setItem(this.localStorageEntryName, JSON.stringify(data));
+  }
+
+  createProject = () => {
+    if(data === null) return;
+    const newProject: ProjectData = {
+      id: crypto.randomUUID(),
+      template: 'new project',
+      variables: {}
+    }
+    data.projects.push(newProject);
+    data.currentProject = newProject.id;
+
+    this.save();
+
+    return newProject;
   }
 }
 
