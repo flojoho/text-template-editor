@@ -139,12 +139,13 @@
     display: flex;
     height: 100%;
     align-items: stretch;
+    padding: 1rem;
+    background-color: var(--darkest-gray);
   }
 
   aside {
-    background-color: var(--dark-gray);
     width: 20rem;
-    padding: 2rem;
+    padding: 0rem 0rem 0rem 1rem;
   }
 
   .side-top-bar {

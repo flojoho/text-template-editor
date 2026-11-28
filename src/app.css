@@ -3,6 +3,7 @@
   --light-gray: hsl(0, 0%, 75%);
   --gray: hsl(0, 0%, 50%);
   --dark-gray: hsl(0, 0%, 18%);
+  --darkest-gray: hsl(0, 0%, 14%);
   --black: hsl(0, 0%, 10%);
 }
 

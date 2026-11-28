@@ -58,6 +58,8 @@
     display: flex;
     height: 100%;
     align-items: stretch;
+    border-radius: 0.4rem;
+    overflow: hidden;
   }
 
   .template-container {
