@@ -46,13 +46,15 @@ input {
   padding: 0.5rem;
   border-radius: 0.2rem;
 }
-
 textarea {
   background-color: var(--black);
   border: 2px var(--gray) solid;
   color: var(--white);
   padding: 1rem;
   border-radius: 0.2rem;
+}
+textarea:read-only, input:read-only {
+  color: var(--gray);
 }
 
 #app {

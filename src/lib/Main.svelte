@@ -47,7 +47,7 @@
       />
     {:else}
     <div class="empty">
-      &lt;- create a new project or select an existing one in the sidebar
+      &lt;- select an existing project or create a new project in the sidebar
     </div>
     {/if}
   </div>

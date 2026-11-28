@@ -64,6 +64,14 @@ class Storage {
 
     return newProject;
   }
+
+  deleteProject = (projectId: string) => {
+    if(data === null) return;
+    data.projects = data.projects.filter(project => project.id != projectId);
+    data.currentProject = null;
+
+    this.save();
+  }
 }
 
 export default new Storage();

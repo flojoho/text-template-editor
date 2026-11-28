@@ -29,6 +29,12 @@
     hasUnsavedChanges = false;
   }
 
+  const deleteProject = () => {
+    const confirmed = confirm('Are you sure you want to delete this project?');
+    if(!confirmed) return;
+    Storage.deleteProject(project.id);
+  }
+
   let tokens = $derived(templateToTokens(project.template));
 
   const astFromTokens = () => {
@@ -101,7 +107,7 @@
   <aside>
     <div class="side-top-bar">
       <button
-        // onclick={}
+        onclick={deleteProject}
         title="delete project"
       >
         delete
