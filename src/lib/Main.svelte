@@ -64,6 +64,7 @@
 
   .template-container {
     flex: 1;
+    background-color: var(--darkest-gray);
   }
 
   .empty {
